@@ -282,69 +282,62 @@
             z-index: 2;
         }
 
-        .portrait-stores {
-            --reach: clamp(210px, 26vw, 348px);
-            --arc-height: 58px;
-            --landing-y: 0px;
-            --orbit-x: 1;
-            --orbit-y: 0;
-            --badge-opacity: 1;
-            --badge-scale: 1;
-            position: relative;
-            isolation: isolate;
-            display: grid;
-            place-items: center;
-            margin-bottom: 2rem;
+        header .container { z-index: 2; }
+        .about#about { padding-top: 0; }
+
+        .about-stores {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
         }
 
+        .store-slot { display: grid; min-width: 0; }
         .store-badge {
-            position: absolute;
-            left: 50%;
-            top: 50%;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.65rem;
-            padding: 0.65rem 1.15rem 0.65rem 0.8rem;
-            border: 1px solid rgba(255,255,255,0.38);
-            border-radius: 1.15rem;
+            gap: 1.3rem;
+            padding: 1.3rem 2.3rem 1.3rem 1.6rem;
+            border: 2px solid rgba(255,255,255,0.38);
+            border-radius: 2.3rem;
             background: linear-gradient(145deg, #253044, #101623 82%);
-            box-shadow: 0 7px 22px rgba(0,0,0,0.38);
+            box-shadow: 0 7px 22px rgba(0,0,0,0.18);
             color: #fff;
-            font-size: 1.05rem;
+            font-size: 2.1rem;
             font-weight: 600;
             line-height: 1.2;
             text-decoration: none;
             white-space: nowrap;
-            opacity: var(--badge-opacity);
-            transform: translate(-50%, -50%)
-                translate(calc(var(--side) * var(--reach) * var(--orbit-x)), calc(var(--landing-y) * var(--orbit-x) - var(--arc-height) * var(--orbit-y)))
-                scale(var(--badge-scale));
+            opacity: var(--badge-opacity, 1);
+            transform: translate(var(--flight-x, 0px), var(--flight-y, 0px)) scale(var(--flight-scale, 1));
         }
 
-        .store-left { --side: -1; }
-        .store-right { --side: 1; }
-        .store-badge svg { width: 2rem; height: 2rem; }
+        .store-badge svg { width: 4rem; height: 4rem; }
         .store-badge:hover { border-color: #9ce9df; background: #273448; }
-        .store-badge:focus-visible { outline: 3px solid #9ce9df; outline-offset: 4px; }
-
-        /* Keyboard users can reach either store before scrolling. */
-        .portrait-stores:has(.store-badge:focus-visible) .store-badge {
-            --orbit-x: 1;
-            --orbit-y: 0;
-            --badge-scale: 1;
-            --badge-opacity: 1;
-        }
+        .store-badge:focus-visible { outline: 3px solid #067c71; outline-offset: 4px; }
+        .about-stores:focus-within .store-badge:focus-visible { opacity: 1; transform: none; }
 
         @media (prefers-reduced-motion: reduce) {
-            .store-badge { --orbit-x: 1; --orbit-y: 0; --badge-scale: 1; --badge-opacity: 1; }
+            .store-badge { opacity: 1; transform: none; }
+        }
+
+        @media (max-width: 820px) {
+            .store-badge {
+                flex-direction: column;
+                gap: 0.7rem;
+                padding: 1.2rem clamp(0.35rem, 2.6vw, 1.2rem);
+                font-size: clamp(1rem, 5vw, 1.44rem);
+                border-radius: 1.5rem;
+                min-width: min(8rem, 100%);
+            }
+
+            .about-stores { margin-inline: -12px; }
         }
 
         @media (max-width: 600px) {
-            .portrait-stores { --reach: min(36vw, 186px); --arc-height: 32px; --landing-y: 32px; }
-            .portrait-stores .profile-img { width: clamp(116px, 39vw, 180px); height: auto; aspect-ratio: 1; }
-            .store-badge { flex-direction: column; gap: 0.35rem; padding: 0.6rem; min-width: 64px; font-size: 0.72rem; }
-            .store-badge svg { width: 1.75rem; height: 1.75rem; }
+            .store-badge svg { width: 3.5rem; height: 3.5rem; }
+            header .profile-img { width: clamp(116px, 39vw, 180px); height: auto; aspect-ratio: 1; }
         }
 
         .profile-img {
@@ -356,6 +349,7 @@
             object-fit: cover;
             border: 8px solid rgba(255, 255, 255, 0.2);
             box-shadow: var(--shadow);
+            margin-bottom: 2rem;
             transition: all 0.5s ease;
         }
 
@@ -1085,17 +1079,7 @@
     <header>
         <div class="container">
             <div class="profile">
-                <div class="portrait-stores">
-                    <a class="store-badge store-left" href="https://play.google.com/store/apps/developer?id=LPT+Group+dev" target="_blank" rel="noopener" aria-label="Приложения в Google Play">
-                        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M0,0h40v40H0V0z" fill="none"></path><path d="M19.7,19.2L4.3,35.3c0,0,0,0,0,0c0.5,1.7,2.1,3,4,3c0.8,0,1.5-0.2,2.1-0.6l0,0l17.4-9.9L19.7,19.2z" fill="#EA4335"></path><path d="M35.3,16.4L35.3,16.4l-7.5-4.3l-8.4,7.4l8.5,8.3l7.5-4.2c1.3-0.7,2.2-2.1,2.2-3.6C37.5,18.5,36.6,17.1,35.3,16.4z" fill="#FBBC04"></path><path d="M4.3,4.7C4.2,5,4.2,5.4,4.2,5.8v28.5c0,0.4,0,0.7,0.1,1.1l16-15.7L4.3,4.7z" fill="#4285F4"></path><path d="M19.8,20l8-7.9L10.5,2.3C9.9,1.9,9.1,1.7,8.3,1.7c-1.9,0-3.6,1.3-4,3c0,0,0,0,0,0L19.8,20z" fill="#34A853"></path></svg>
-                        <span>Google Play</span>
-                    </a>
-                    <a class="store-badge store-right" href="https://www.rustore.ru/catalog/developer/q8kv29" target="_blank" rel="noopener" aria-label="Приложения в RuStore">
-                        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path clip-rule="evenodd" d="M48 100C25.3726 100 14.0589 100 7.02944 92.9705C-6.23472e-07 85.9411 -1.12521e-06 74.6273 -2.12867e-06 51.9998L-2.30607e-06 47.9997C-3.30953e-06 25.3722 -3.81127e-06 14.0585 7.02944 7.02904C14.0589 1.46531e-05 25.3726 1.41656e-05 47.9999 1.31907e-05L48 1.31907e-05L52 1.30184e-05L52.0001 1.30184e-05C74.6274 1.20435e-05 85.9411 1.1556e-05 92.9706 7.02904C100 14.0585 100 25.3722 100 47.9997L100 51.9997C100 74.6273 100 85.9411 92.9706 92.9705C85.9411 100 74.6274 100 52 100L48 100Z" fill="#2B71F6" fill-rule="evenodd"></path><path d="M57.8261 61.6261C55.1318 60.953 53.2427 58.5429 53.2427 55.7787L53.2427 23.213C53.2427 20.0733 56.2095 17.7706 59.2697 18.5351L78.6493 23.3762C81.3436 24.0492 83.2327 26.4593 83.2327 29.2235L83.2327 61.7893C83.2327 64.929 80.2659 67.2317 77.2057 66.4672L57.8261 61.6261Z" fill="white"></path><path d="M21.3505 76.6223C18.6562 75.9493 16.7671 73.5392 16.7671 70.775L16.7671 38.2092C16.7671 35.0695 19.7339 32.7669 22.7941 33.5313L42.1737 38.3724C44.868 39.0455 46.7571 41.4556 46.7571 44.2198L46.7571 76.7856C46.7571 79.9252 43.7903 82.2279 40.7301 81.4634L21.3505 76.6223Z" fill="white"></path><path d="M39.5888 69.1243C36.8945 68.4512 35.0054 66.0411 35.0054 63.2769L35.0054 30.7112C35.0054 27.5715 37.9722 25.2688 41.0324 26.0333L60.412 30.8744C63.1063 31.5474 64.9954 33.9575 64.9954 36.7218L64.9954 69.2875C64.9954 72.4272 62.0286 74.7299 58.9684 73.9654L39.5888 69.1243Z" fill="white"></path><path d="M52.2724 72.3017C51.4238 72.0856 50.8198 71.3351 50.7901 70.4599L49.947 45.5896C49.7031 42.298 47.2598 39.6802 44.7064 38.9092C44.5631 38.8659 44.41 38.9242 44.3251 39.0476C44.2388 39.1729 44.2721 39.3464 44.3925 39.4396C45.023 39.9276 46.7584 41.5205 46.7584 44.2678L46.7532 70.9031L52.2724 72.3017Z" fill="#2B71F6"></path><path d="M70.5142 64.797C69.6663 64.5848 69.0616 63.8366 69.0319 62.963L68.1887 38.0945C67.9448 34.8029 65.5015 32.185 62.9481 31.4141C62.8048 31.3708 62.6517 31.4291 62.5668 31.5524C62.4805 31.6778 62.5138 31.8513 62.6342 31.9445C63.2647 32.4325 65.0001 34.0253 65.0001 36.7727L64.995 63.4171L70.5142 64.797Z" fill="#2B71F6"></path></svg>
-                        <span>RuStore</span>
-                    </a>
-                    <img src="img/foto_1.png" alt="Еськов Владимир" class="profile-img text-animate">
-                </div>
+                <img src="img/foto_1.png" alt="Еськов Владимир" class="profile-img text-animate">
                 <h1 class="text-animate">Еськов Владимир</h1>
                 <h2 class="text-animate delay-1">Разработка · автоматизация · инфраструктура</h2>
             </div>
@@ -1104,6 +1088,20 @@
 
     <main class="container">
         <section class="about" id="about">
+            <nav class="about-stores" aria-label="Приложения в магазинах">
+                <div class="store-slot">
+                    <a class="store-badge store-left" href="https://play.google.com/store/apps/developer?id=LPT+Group+dev" target="_blank" rel="noopener" aria-label="Приложения в Google Play">
+                        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M0,0h40v40H0V0z" fill="none"></path><path d="M19.7,19.2L4.3,35.3c0,0,0,0,0,0c0.5,1.7,2.1,3,4,3c0.8,0,1.5-0.2,2.1-0.6l0,0l17.4-9.9L19.7,19.2z" fill="#EA4335"></path><path d="M35.3,16.4L35.3,16.4l-7.5-4.3l-8.4,7.4l8.5,8.3l7.5-4.2c1.3-0.7,2.2-2.1,2.2-3.6C37.5,18.5,36.6,17.1,35.3,16.4z" fill="#FBBC04"></path><path d="M4.3,4.7C4.2,5,4.2,5.4,4.2,5.8v28.5c0,0.4,0,0.7,0.1,1.1l16-15.7L4.3,4.7z" fill="#4285F4"></path><path d="M19.8,20l8-7.9L10.5,2.3C9.9,1.9,9.1,1.7,8.3,1.7c-1.9,0-3.6,1.3-4,3c0,0,0,0,0,0L19.8,20z" fill="#34A853"></path></svg>
+                        <span>Google Play</span>
+                    </a>
+                </div>
+                <div class="store-slot">
+                    <a class="store-badge store-right" href="https://www.rustore.ru/catalog/developer/q8kv29" target="_blank" rel="noopener" aria-label="Приложения в RuStore">
+                        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path clip-rule="evenodd" d="M48 100C25.3726 100 14.0589 100 7.02944 92.9705C-6.23472e-07 85.9411 -1.12521e-06 74.6273 -2.12867e-06 51.9998L-2.30607e-06 47.9997C-3.30953e-06 25.3722 -3.81127e-06 14.0585 7.02944 7.02904C14.0589 1.46531e-05 25.3726 1.41656e-05 47.9999 1.31907e-05L48 1.31907e-05L52 1.30184e-05L52.0001 1.30184e-05C74.6274 1.20435e-05 85.9411 1.1556e-05 92.9706 7.02904C100 14.0585 100 25.3722 100 47.9997L100 51.9997C100 74.6273 100 85.9411 92.9706 92.9705C85.9411 100 74.6274 100 52 100L48 100Z" fill="#2B71F6" fill-rule="evenodd"></path><path d="M57.8261 61.6261C55.1318 60.953 53.2427 58.5429 53.2427 55.7787L53.2427 23.213C53.2427 20.0733 56.2095 17.7706 59.2697 18.5351L78.6493 23.3762C81.3436 24.0492 83.2327 26.4593 83.2327 29.2235L83.2327 61.7893C83.2327 64.929 80.2659 67.2317 77.2057 66.4672L57.8261 61.6261Z" fill="white"></path><path d="M21.3505 76.6223C18.6562 75.9493 16.7671 73.5392 16.7671 70.775L16.7671 38.2092C16.7671 35.0695 19.7339 32.7669 22.7941 33.5313L42.1737 38.3724C44.868 39.0455 46.7571 41.4556 46.7571 44.2198L46.7571 76.7856C46.7571 79.9252 43.7903 82.2279 40.7301 81.4634L21.3505 76.6223Z" fill="white"></path><path d="M39.5888 69.1243C36.8945 68.4512 35.0054 66.0411 35.0054 63.2769L35.0054 30.7112C35.0054 27.5715 37.9722 25.2688 41.0324 26.0333L60.412 30.8744C63.1063 31.5474 64.9954 33.9575 64.9954 36.7218L64.9954 69.2875C64.9954 72.4272 62.0286 74.7299 58.9684 73.9654L39.5888 69.1243Z" fill="white"></path><path d="M52.2724 72.3017C51.4238 72.0856 50.8198 71.3351 50.7901 70.4599L49.947 45.5896C49.7031 42.298 47.2598 39.6802 44.7064 38.9092C44.5631 38.8659 44.41 38.9242 44.3251 39.0476C44.2388 39.1729 44.2721 39.3464 44.3925 39.4396C45.023 39.9276 46.7584 41.5205 46.7584 44.2678L46.7532 70.9031L52.2724 72.3017Z" fill="#2B71F6"></path><path d="M70.5142 64.797C69.6663 64.5848 69.0616 63.8366 69.0319 62.963L68.1887 38.0945C67.9448 34.8029 65.5015 32.185 62.9481 31.4141C62.8048 31.3708 62.6517 31.4291 62.5668 31.5524C62.4805 31.6778 62.5138 31.8513 62.6342 31.9445C63.2647 32.4325 65.0001 34.0253 65.0001 36.7727L64.995 63.4171L70.5142 64.797Z" fill="#2B71F6"></path></svg>
+                        <span>RuStore</span>
+                    </a>
+                </div>
+            </nav>
             <h3 class="text-animate">Обо мне</h3>
             <p class="text-animate delay-1">Я Владимир Еськов. Создаю веб-продукты на Vue, React и Next.js, API на Node.js и Python, работаю с базами данных и развёртыванием. В портфолио — действующие сервисы, клиентские сайты и собственные продукты.</p>
             <p class="text-animate delay-2">Работаю системным администратором и автоматизирую повторяющиеся задачи с помощью кода и AI-агентов: от постановки задачи до проверки результата и отката. Открыт к удалённым задачам с гибким графиком. Контакты — внизу страницы.</p>
@@ -1908,22 +1906,40 @@
             });
         };
 
-        const portraitStores = document.querySelector('.portrait-stores');
-        let previousStoreProgress = -1;
+        const portrait = document.querySelector('.profile-img');
+        const storeRow = document.querySelector('.about-stores');
+        const storeSlots = Array.from(storeRow.children);
+        let lastStoreProgress = -1;
+
         function updateStoreOrbit() {
-            const progress = Math.min(1, Math.max(0, window.scrollY / 64));
-            if (progress === previousStoreProgress) return;
-            previousStoreProgress = progress;
-            const angle = Math.PI * (1 - (1 - progress) ** 2);
-            const style = portraitStores.style;
-            style.setProperty('--orbit-x', (1 - Math.cos(angle)) / 2);
-            style.setProperty('--orbit-y', Math.sin(angle));
-            style.setProperty('--badge-opacity', Math.min(1, progress * 3));
-            style.setProperty('--badge-scale', 0.76 + 0.24 * progress);
+            const progress = Math.max(0, Math.min(1, window.scrollY / 64));
+            if (progress === lastStoreProgress) return;
+            lastStoreProgress = progress;
+            const face = portrait.getBoundingClientRect();
+            const remaining = (1 - progress) ** 2;
+            const arc = Math.sin(Math.PI * progress);
+            storeSlots.forEach((slot, index) => {
+                const end = slot.getBoundingClientRect();
+                const dx = (face.left + face.width / 2) - (end.left + end.width / 2);
+                const dy = (face.top + face.height / 2) - (end.top + end.height / 2);
+                const bow = Math.min(76, end.width / 3) * arc;
+                const style = slot.firstElementChild.style;
+                style.setProperty('--flight-x', (dx * remaining + (index ? bow : -bow)) + 'px');
+                style.setProperty('--flight-y', (dy * remaining - 64 * arc) + 'px');
+                style.setProperty('--flight-scale', 0.25 + 0.75 * (1 - remaining));
+                style.setProperty('--badge-opacity', Math.min(1, progress * 4));
+            });
         }
-        updateStoreOrbit();
-        window.addEventListener('pageshow', updateStoreOrbit);
+
+        function measureStoreOrbit() {
+            lastStoreProgress = -1;
+            updateStoreOrbit();
+        }
+        new ResizeObserver(measureStoreOrbit).observe(storeRow);
+        window.addEventListener('resize', measureStoreOrbit);
+        window.addEventListener('pageshow', measureStoreOrbit);
         window.addEventListener('scroll', updateStoreOrbit, { passive: true });
+        updateStoreOrbit();
 
         // Запускаем при загрузке и при прокрутке
         window.addEventListener('load', () => {
