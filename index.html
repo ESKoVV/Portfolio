@@ -310,7 +310,7 @@
             text-decoration: none;
             white-space: nowrap;
             opacity: var(--badge-opacity, 1);
-            transform: translate(var(--flight-x, 0px), var(--flight-y, 0px)) scale(var(--flight-scale, 1));
+            transform: translate(var(--flight-x, 0px), var(--flight-y, 0px)) rotate(var(--flight-tilt, 0deg)) scale(var(--flight-scale, 1));
         }
 
         .store-badge svg { width: 4rem; height: 4rem; }
@@ -1909,37 +1909,71 @@
         const portrait = document.querySelector('.profile-img');
         const storeRow = document.querySelector('.about-stores');
         const storeSlots = Array.from(storeRow.children);
-        let lastStoreProgress = -1;
+        const scrollProgress = () => Math.min(1, Math.max(0, window.scrollY / 112));
+        let target = scrollProgress();
+        let progress = target;
+        let velocity = 0;
+        let previousTime = 0;
+        let flightFrame = 0;
 
-        function updateStoreOrbit() {
-            const progress = Math.max(0, Math.min(1, window.scrollY / 64));
-            if (progress === lastStoreProgress) return;
-            lastStoreProgress = progress;
+        function drawStoreOrbit() {
             const face = portrait.getBoundingClientRect();
-            const remaining = (1 - progress) ** 2;
-            const arc = Math.sin(Math.PI * progress);
+            const t = progress;
+            const u = 1 - t;
             storeSlots.forEach((slot, index) => {
                 const end = slot.getBoundingClientRect();
-                const dx = (face.left + face.width / 2) - (end.left + end.width / 2);
-                const dy = (face.top + face.height / 2) - (end.top + end.height / 2);
-                const bow = Math.min(76, end.width / 3) * arc;
+                const dx = face.left + face.width / 2 - (end.left + end.width / 2);
+                const dy = face.top + face.height / 2 - (end.top + end.height / 2);
+                const side = index ? 1 : -1;
+                const margin = index ? document.documentElement.clientWidth - end.right : end.left;
+                const approach = Math.min(110, Math.max(0, margin - 4));
+                // The last control point sits outside the slot at its final height.
+                const x = dx * u * u * (u + 0.9 * t) + side * approach * 3 * t * t * u;
+                const y = dy * u * u * (u + 3.1 * t);
                 const style = slot.firstElementChild.style;
-                style.setProperty('--flight-x', (dx * remaining + (index ? bow : -bow)) + 'px');
-                style.setProperty('--flight-y', (dy * remaining - 64 * arc) + 'px');
-                style.setProperty('--flight-scale', 0.25 + 0.75 * (1 - remaining));
-                style.setProperty('--badge-opacity', Math.min(1, progress * 4));
+                style.setProperty('--flight-x', x + 'px');
+                style.setProperty('--flight-y', y + 'px');
+                style.setProperty('--flight-tilt', side * 8 * Math.sin(Math.PI * t) + 'deg');
+                style.setProperty('--flight-scale', 0.25 + 0.75 * (1 - u * u));
+                style.setProperty('--badge-opacity', Math.min(1, t * 4));
             });
         }
 
-        function measureStoreOrbit() {
-            lastStoreProgress = -1;
-            updateStoreOrbit();
+        function animateStores(now) {
+            // Critical damping keeps velocity continuous when scroll direction changes.
+            const dt = Math.max(0, Math.min(0.05, (now - previousTime) / 1000));
+            previousTime = now;
+            const rate = 10;
+            const error = progress - target;
+            const slope = velocity + rate * error;
+            const decay = Math.exp(-rate * dt);
+            progress = target + (error + slope * dt) * decay;
+            velocity = (velocity - rate * slope * dt) * decay;
+            if (Math.abs(progress - target) < 0.001 && Math.abs(velocity) < 0.01) {
+                progress = target;
+                velocity = 0;
+                flightFrame = 0;
+            } else {
+                flightFrame = requestAnimationFrame(animateStores);
+            }
+            drawStoreOrbit();
         }
-        new ResizeObserver(measureStoreOrbit).observe(storeRow);
-        window.addEventListener('resize', measureStoreOrbit);
-        window.addEventListener('pageshow', measureStoreOrbit);
-        window.addEventListener('scroll', updateStoreOrbit, { passive: true });
-        updateStoreOrbit();
+
+        function followStoreScroll() {
+            const next = scrollProgress();
+            if (next === target) return;
+            target = next;
+            if (!flightFrame) {
+                previousTime = performance.now();
+                flightFrame = requestAnimationFrame(animateStores);
+            }
+        }
+
+        new ResizeObserver(drawStoreOrbit).observe(storeRow);
+        window.addEventListener('resize', drawStoreOrbit);
+        window.addEventListener('pageshow', followStoreScroll);
+        window.addEventListener('scroll', followStoreScroll, { passive: true });
+        drawStoreOrbit();
 
         // Запускаем при загрузке и при прокрутке
         window.addEventListener('load', () => {
