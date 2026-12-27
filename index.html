@@ -723,6 +723,14 @@
             font-weight: 600;
         }
 
+        .project-role {
+            color: #07695e;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
         .work-desc {
             font-size: 1rem;
             color: #666;
@@ -902,7 +910,7 @@
                 font-size: 1.3rem;
             }
 
-            /* Мобильная версия: отдельные списки работ по категориям */
+            /* На телефоне все проекты идут в общем потоке страницы. */
             .works-list {
                 gap: 16px;
                 padding: 0 10px 12px;
@@ -910,38 +918,13 @@
 
             .projects-group { gap: 10px; }
 
-            .projects-row {
-                display: flex;
-                align-items: flex-start;
-                flex-direction: row;
-                flex-wrap: nowrap;
-                overflow-x: auto;
-                gap: 16px;
-                padding-bottom: 10px;
-                scroll-snap-type: x proximity;
-                -webkit-overflow-scrolling: touch;
-            }
-
-            /* Стили для скроллбара */
-            .projects-row::-webkit-scrollbar {
-                height: 6px;
-            }
-
-            .projects-row::-webkit-scrollbar-track {
-                background: rgba(0,0,0,0.05);
-            }
-
-            .projects-row::-webkit-scrollbar-thumb {
-                background-color: var(--accent-color);
-                border-radius: 3px;
-            }
+            .projects-row { gap: 16px; min-width: 0; }
 
             .work-item {
-                flex: 0 0 min(85vw, 380px);
-                min-width: min(85vw, 380px);
+                min-width: 0;
                 min-height: 0;
-                scroll-snap-align: start;
-                margin-bottom: 0;
+                overflow-wrap: anywhere;
+                overflow: clip;
             }
 
             .work-img-container {
@@ -990,11 +973,6 @@
 
         /* Стили для очень узких экранов */
         @media (max-width: 480px) {
-            .work-item {
-                flex-basis: 100%;
-                min-width: 100%;
-            }
-
             .work-title {
                 font-size: 1.4rem;
                 text-align: center;
@@ -1083,7 +1061,7 @@
             </nav>
             <h3 class="text-animate">Обо мне</h3>
             <p class="text-animate delay-1">Я Владимир Еськов, full-stack разработчик и системный администратор. С 2024 года создаю сайты и сервисы на Vue, React, Node.js и Python. Настраиваю серверы, выпускаю обновления и проверяю, как они работают у пользователей.</p>
-            <p class="text-animate delay-2">В каталоге LPT Games уже 8 игр. Две из них я выпустил на Android в RuStore. Для повседневной работы разработал Telegram-бота MOZG, который передаёт задачи и файлы кодовым агентам. Открыт к удалённой работе с частичной занятостью.</p>
+            <p class="text-animate delay-2">В команде LPT участвовал в разработке игровых и веб-сервисов. В каталоге LPT Games 8 игр, две из них доступны в RuStore. Для повседневной работы разработал Telegram-бота MOZG, который передаёт задачи и файлы кодовым агентам. Открыт к удалённой работе с частичной занятостью.</p>
         </section>
 
         <section class="education" id="education">
@@ -1114,7 +1092,8 @@
                     <div class="work-info">
                         <span class="work-status done">Работает онлайн</span>
                         <h4 class="work-title">LPT Games</h4>
-                        <p class="work-desc">Собрал каталог из 8 браузерных игр. Добавил обложки и прямой запуск каждой игры. Для «Микровойны» и «Симулятора корпорации» выпустил Android-версии в RuStore.</p>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
+                        <p class="work-desc">Каталог из 8 браузерных игр с запуском из карточки. Android-версии «Микровойны» и «Симулятора корпорации» доступны в RuStore.</p>
                         <a href="https://game.lpt-group.ru/" class="work-link" target="_blank" rel="noopener">Смотреть игры</a>
                     </div>
                 </div>
@@ -1124,7 +1103,8 @@
                     <div class="work-info">
                         <span class="work-status done">Работает онлайн</span>
                         <h4 class="work-title">ВПНЧик (LPT VPN)</h4>
-                        <p class="work-desc">Настроил мониторинг серверов и автоматический выбор доступного узла. Подготовил подписанный клиент для Android и проверил контрольную сумму APK после публикации.</p>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
+                        <p class="work-desc">Работал над мониторингом серверов и автоматическим выбором доступного узла. Подготовил подписанный клиент для Android и проверил контрольную сумму APK после публикации.</p>
                         <a href="https://vpn.lpt-group.ru/" class="work-link" target="_blank" rel="noopener">Открыть страницу</a>
 
                     </div>
@@ -1143,7 +1123,8 @@
                     <div class="work-info">
                         <span class="work-status done">Веб-разработка</span>
                         <h4 class="work-title">LPT Group</h4>
-                        <p class="work-desc">Участвую в разработке двуязычного сайта на Next.js и PostgreSQL. Отвечаю за интеграции, сборку, публикацию и диагностику ошибок после релиза.</p>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
+                        <p class="work-desc">Двуязычный сайт на Next.js и PostgreSQL. Отвечаю за интеграции, сборку, публикацию и диагностику ошибок после релиза.</p>
                         <details class="lpt-services">
                             <summary>Услуги команды LPT</summary>
                             <ul>
@@ -1175,6 +1156,7 @@
                     <div class="work-info">
                         <span class="work-status in-progress">Публичный прототип</span>
                         <h4 class="work-title">LPT Reader</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Книжная площадка для авторов и читателей: публикация глав, каталог, читалка, библиотека, оценки и отзывы. Платежи и модерация пока в разработке.</p>
                         <a href="https://reader.lpt-group.ru/" class="work-link" target="_blank" rel="noopener">Открыть сайт</a>
 
@@ -1186,6 +1168,7 @@
                     <div class="work-info">
                         <span class="work-status in-progress">Публичный прототип</span>
                         <h4 class="work-title">LPT Waves</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Музыкальный веб-плеер с медиатекой, поиском, подборками и избранным. Python API, индекс SQLite FTS5 и адаптивный браузерный интерфейс.</p>
                         <a href="https://music.lpt-group.ru/" class="work-link" target="_blank" rel="noopener">Открыть плеер</a>
 
@@ -1196,6 +1179,7 @@
                     <div class="work-img-container"><img src="img/projects/lpt-hosting.webp" alt="LPT VPS и веб-хостинг" class="work-img" loading="lazy"></div>
                     <div class="work-info">
                         <h4 class="work-title">LPT VPS и веб-хостинг</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Аренда виртуальных серверов с root-доступом и размещение сайтов с подключением домена и HTTPS.</p>
                         <div class="project-links"> <a href="https://t.me/lpt_vps_bot" class="case-link" target="_blank" rel="noopener">Открыть бота</a></div>
                     </div>
@@ -1205,6 +1189,7 @@
                     <div class="work-img-container"><img src="img/projects/weplan.webp" alt="WeplanHub" class="work-img" loading="lazy"></div>
                     <div class="work-info">
                         <h4 class="work-title">WeplanHub</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Социальная платформа для мероприятий: лента событий, подписки, сообщения и AI-помощник.</p>
                         <div class="project-links"><a href="https://weplanhub.lpt-group.ru" class="work-link" target="_blank" rel="noopener">Открыть проект</a> </div>
                     </div>
@@ -1214,6 +1199,7 @@
                     <div class="work-img-container"><img src="img/projects/smart-mining-safety.webp" alt="Smart Mining Safety Monitor" class="work-img" loading="lazy"></div>
                     <div class="work-info">
                         <h4 class="work-title">Smart Mining Safety Monitor</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Система мониторинга безопасности персонала на горнодобывающих объектах.</p>
                         <div class="project-links"><a href="https://youthafrica.lpt-group.ru" class="work-link" target="_blank" rel="noopener">Открыть проект</a> </div>
                     </div>
@@ -1223,6 +1209,7 @@
                     <div class="work-img-container"><img src="img/projects/fire-atlas.webp" alt="Атлас пожаров" class="work-img" loading="lazy"></div>
                     <div class="work-info">
                         <h4 class="work-title">Атлас пожаров</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Спутниковые снимки до и после пожара, карта гари и оценка площади.</p>
                         <div class="project-links"> </div>
                     </div>
@@ -1235,6 +1222,7 @@
                     <div class="work-info">
                         <span class="work-status done">Проект завершён</span>
                         <h4 class="work-title">Kagrisol</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Корпоративный сайт агротехнологической компании: услуги, адаптивная галерея, форма заявки и серверная админка для управления контентом. Стек: Vue 3, Vite, Node.js и SQLite.</p>
                         <span class="work-note">Исходный код находится в закрытом репозитории</span>
 
@@ -1248,6 +1236,7 @@
                     <div class="work-info">
                         <span class="work-status done">Проект завершён</span>
                         <h4 class="work-title">Grind Lab (BAD Store)</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Интернет-магазин спортивного питания и БАДов с каталогом, фильтрами, корзиной и оформлением заказа. В админке реализовано управление товарами, категориями и заказами. Стек: Vue 3, Pinia, Express, PostgreSQL и Prisma.</p>
                         <span class="work-note">Исходный код находится в закрытом репозитории</span>
 
@@ -1333,6 +1322,7 @@
                     <div class="work-info">
                         <span class="work-status done">Завершено</span>
                         <h4 class="work-title">Лендинг кандидата</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Лендинг по макету из Figma, одностраничный сайт.</p>
                         <a href="https://eskovv.github.io/Portfolio/Deputat/index.html" class="work-link">Открыть проект</a>
 
@@ -1358,6 +1348,7 @@
                     <div class="work-info">
                         <span class="work-status done">Завершено</span>
                         <h4 class="work-title">Grand Wolf</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Сайт для тренера клуба по спортивному чирлидингу: фотогалерея и информация по скроллингу.</p>
                         <a href="https://eskovv.github.io/Portfolio/Cheer/Cheer.html" class="work-link">Открыть проект</a>
 
@@ -1371,6 +1362,7 @@
                     <div class="work-info">
                         <span class="work-status done">Завершено</span>
                         <h4 class="work-title">ФотоРостов</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Сайт для профессионального фотографа из Ростова, который устраивает фотосессии.</p>
                         <a href="https://eskovv.github.io/Portfolio/Fotograf/Fotograf.html" class="work-link">Открыть проект</a>
 
@@ -1400,6 +1392,7 @@
                     <div class="work-img-container"><img src="img/projects/prompt-factory.png" alt="Prompt Factory" class="work-img" loading="lazy"></div>
                     <div class="work-info">
                         <h4 class="work-title">Prompt Factory</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Игрок пишет инструкцию для робота и сразу видит на конвейере, какие посылки тот отсортировал правильно. Подключил загрузку заданий с сервера и проверил её в Android-сборке.</p>
                         <a class="work-link" href="https://game.lpt-group.ru/factory/" target="_blank" rel="noopener">Играть</a>
                     </div>
@@ -1408,7 +1401,8 @@
                     <div class="work-img-container"><img src="img/projects/last-bastion.webp" alt="Последний бастион" class="work-img" loading="lazy"></div>
                     <div class="work-info">
                         <h4 class="work-title">Последний бастион</h4>
-                        <p class="work-desc">Сделал одиночную стратегию с 12 волнами противников. Между атаками игрок выбирает оружие и улучшения башни. Проверил управление и компоновку на мобильных экранах в Chromium.</p>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
+                        <p class="work-desc">Одиночная стратегия с 12 волнами противников. Между атаками игрок выбирает оружие и улучшения башни. Проверил управление и компоновку на мобильных экранах в Chromium.</p>
                         <a class="work-link" href="https://game.lpt-group.ru/last-bastion/" target="_blank" rel="noopener">Играть</a>
                     </div>
                 </div>
@@ -1416,6 +1410,7 @@
                     <div class="work-img-container"><img src="img/projects/microwar.webp" alt="Микровойна" class="work-img" loading="lazy"></div>
                     <div class="work-info">
                         <h4 class="work-title">Микровойна</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Браузерная игра на выживание: иммунная клетка против волн бактерий и вирусов.</p>
                         <div class="project-links"><a href="https://game.lpt-group.ru/microwar/" class="work-link" target="_blank" rel="noopener">Играть</a> <a class="case-link" href="https://www.rustore.ru/catalog/app/ru.lptgroup.microwar" target="_blank" rel="noopener">Скачать в RuStore</a></div>
                     </div>
@@ -1425,6 +1420,7 @@
                     <div class="work-img-container"><img src="img/projects/knight-club.webp" alt="Knight Club" class="work-img" loading="lazy"></div>
                     <div class="work-info">
                         <h4 class="work-title">Knight Club</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Онлайн-шахматы с друзьями: 10 режимов, рейтинговые партии и приглашения прямо на сайте.</p>
                         <div class="project-links"><a href="https://game.lpt-group.ru/chess/" class="work-link" target="_blank" rel="noopener">Играть</a> </div>
                     </div>
@@ -1434,6 +1430,7 @@
                     <div class="work-img-container"><img src="img/projects/corporation-simulator.webp" alt="Corporation Simulator" class="work-img" loading="lazy"></div>
                     <div class="work-info">
                         <h4 class="work-title">Corporation Simulator</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Начните с овощной фермы, стройте предприятия и выкупайте компании и регионы. Развивайте корпорацию на пяти планетах.</p>
                         <div class="project-links"><a href="https://game.lpt-group.ru/corporation-simulator/" class="work-link" target="_blank" rel="noopener">Играть</a> <a class="case-link" href="https://www.rustore.ru/catalog/app/ru.koksic.corporationsimulator" target="_blank" rel="noopener">Скачать в RuStore</a></div>
                     </div>
@@ -1443,6 +1440,7 @@
                     <div class="work-img-container"><img src="img/projects/zombies.webp" alt="Последний рассвет" class="work-img" loading="lazy"></div>
                     <div class="work-info">
                         <h4 class="work-title">Последний рассвет</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Отстреливайтесь от зомби и пауков в общей комнате: создайте её и позовите друзей.</p>
                         <div class="project-links"><a href="https://game.lpt-group.ru/zombies" class="work-link" target="_blank" rel="noopener">Играть</a> </div>
                     </div>
@@ -1452,6 +1450,7 @@
                     <div class="work-img-container"><img src="img/projects/wave-arena.webp" alt="zelowar" class="work-img" loading="lazy"></div>
                     <div class="work-info">
                         <h4 class="work-title">zelowar</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Соберите комнату, отражайте всё более опасные волны монстров, выбирайте перки и побеждайте боссов.</p>
                         <div class="project-links"><a href="https://game.lpt-group.ru/wave-arena" class="work-link" target="_blank" rel="noopener">Играть</a> </div>
                     </div>
@@ -1461,6 +1460,7 @@
                     <div class="work-img-container"><img src="img/projects/pogranichye.webp" alt="Пограничье" class="work-img" loading="lazy"></div>
                     <div class="work-info">
                         <h4 class="work-title">Пограничье</h4>
+                        <p class="project-role">Участвовал в разработке · LPT</p>
                         <p class="work-desc">Стройте аванпосты, нанимайте войска и защищайте свой замок от набегов.</p>
                         <div class="project-links"><a href="https://game.lpt-group.ru/pogranichye/" class="work-link" target="_blank" rel="noopener">Играть</a> </div>
                     </div>
