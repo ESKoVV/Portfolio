@@ -292,13 +292,13 @@
             gap: 12px;
         }
 
-        .store-slot { display: grid; min-width: 0; }
+        .store-slot { display: grid; width: min(18rem, calc(50% - 6px)); min-width: 0; }
         .store-badge {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 1.3rem;
-            padding: 1.3rem 2.3rem 1.3rem 1.6rem;
+            padding: 1.3rem 0.4rem;
             border: 2px solid rgba(255,255,255,0.38);
             border-radius: 2.3rem;
             background: linear-gradient(145deg, #253044, #101623 82%);
@@ -314,7 +314,9 @@
         }
 
         .store-badge svg { width: 4rem; height: 4rem; }
-        .store-badge:hover { border-color: #9ce9df; background: #273448; }
+        @media (hover: hover) and (pointer: fine) {
+            .store-badge:hover { border-color: #9ce9df; background: #273448; }
+        }
         .store-badge:focus-visible { outline: 3px solid #067c71; outline-offset: 4px; }
         .about-stores:focus-within .store-badge:focus-visible { opacity: 1; transform: none; }
 
@@ -329,10 +331,11 @@
                 padding: 1.2rem clamp(0.35rem, 2.6vw, 1.2rem);
                 font-size: clamp(1rem, 5vw, 1.44rem);
                 border-radius: 1.5rem;
-                min-width: min(8rem, 100%);
+                min-width: 0;
             }
 
             .about-stores { margin-inline: -12px; }
+            .store-slot { width: min(9rem, calc(50% - 6px)); }
         }
 
         @media (max-width: 600px) {
@@ -1091,7 +1094,7 @@
             <nav class="about-stores" aria-label="Игры в браузере и RuStore">
                 <div class="store-slot">
                     <a class="store-badge store-left" href="https://game.lpt-group.ru/" target="_blank" rel="noopener" aria-label="Игры в браузере">
-                        <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#9ce9df" d="M8 4L36 20 8 36Z"/></svg>
+                        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#08786d"/><path fill="#fff" d="M14 9L32 20 14 31Z"/></svg>
                         <span>LPT Games</span>
                     </a>
                 </div>
@@ -1277,7 +1280,7 @@
 
                 <div class="work-item text-animate" id="biom">
                     <div class="work-img-container">
-                        <video class="work-video" src="VIDEO/html/BIOM.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <video class="work-video" data-src="VIDEO/html/BIOM.mp4" muted loop playsinline preload="none"></video>
                     </div>
                     <div class="work-info">
                         <span class="work-status in-progress">Проект в процессе</span>
@@ -1289,7 +1292,7 @@
 
                 <div class="work-item text-animate delay-1" id="biom-admin">
                     <div class="work-img-container">
-                        <video class="work-video" src="VIDEO/html/BIOM_admin.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <video class="work-video" data-src="VIDEO/html/BIOM_admin.mp4" muted loop playsinline preload="none"></video>
                     </div>
                     <div class="work-info">
                         <span class="work-status done">Проект завершён</span>
@@ -1301,7 +1304,7 @@
 
                 <div class="work-item text-animate delay-2" id="kazak">
                     <div class="work-img-container">
-                        <video class="work-video" src="VIDEO/html/Kazak.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <video class="work-video" data-src="VIDEO/html/Kazak.mp4" muted loop playsinline preload="none"></video>
                     </div>
                     <div class="work-info">
                         <span class="work-status in-progress">Проект в процессе</span>
@@ -1325,7 +1328,7 @@
 
                 <div class="work-item text-animate" id="mirror-right">
                     <div class="work-img-container">
-                        <video class="work-video" src="VIDEO/html/Mirrow_right.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <video class="work-video" data-src="VIDEO/html/Mirrow_right.mp4" muted loop playsinline preload="none"></video>
                     </div>
                     <div class="work-info">
                         <span class="work-status done">Завершено</span>
@@ -1337,7 +1340,7 @@
 
                 <div class="work-item text-animate" id="best-animation">
                     <div class="work-img-container">
-                        <video class="work-video" src="VIDEO/html/best_animation.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <video class="work-video" data-src="VIDEO/html/best_animation.mp4" muted loop playsinline preload="none"></video>
                     </div>
                     <div class="work-info">
                         <span class="work-status done">Завершено</span>
@@ -1349,7 +1352,7 @@
 
                 <div class="work-item text-animate" id="deputat">
                     <div class="work-img-container">
-                        <video class="work-video" src="VIDEO/html/Deputat.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <video class="work-video" data-src="VIDEO/html/Deputat.mp4" muted loop playsinline preload="none"></video>
                     </div>
                     <div class="work-info">
                         <span class="work-status done">Завершено</span>
@@ -1362,7 +1365,7 @@
 
                 <div class="work-item text-animate" id="libra">
                     <div class="work-img-container">
-                        <video class="work-video" src="VIDEO/html/Libra.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <video class="work-video" data-src="VIDEO/html/Libra.mp4" muted loop playsinline preload="none"></video>
                     </div>
                     <div class="work-info">
                         <span class="work-status done">Завершено</span>
@@ -1374,7 +1377,7 @@
 
                 <div class="work-item text-animate" id="cheersport">
                     <div class="work-img-container">
-                        <video class="work-video" src="VIDEO/html/CheerSport.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <video class="work-video" data-src="VIDEO/html/CheerSport.mp4" muted loop playsinline preload="none"></video>
                     </div>
                     <div class="work-info">
                         <span class="work-status done">Завершено</span>
@@ -1387,7 +1390,7 @@
 
                 <div class="work-item text-animate" id="photographer">
                     <div class="work-img-container">
-                        <video class="work-video" src="VIDEO/html/Fotograph.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <video class="work-video" data-src="VIDEO/html/Fotograph.mp4" muted loop playsinline preload="none"></video>
                     </div>
                     <div class="work-info">
                         <span class="work-status done">Завершено</span>
@@ -1400,7 +1403,7 @@
 
                 <div class="work-item text-animate" id="gendalf">
                     <div class="work-img-container">
-                        <video class="work-video" src="VIDEO/html/Gendalf.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <video class="work-video" data-src="VIDEO/html/Gendalf.mp4" muted loop playsinline preload="none"></video>
                     </div>
                     <div class="work-info">
                         <span class="work-status done">Завершено</span>
@@ -1494,7 +1497,7 @@
                     <div class="projects-row">
                 <div class="work-item text-animate" id="electives-design">
                     <div class="work-img-container">
-                        <video class="work-video" src="VIDEO/html/center_electiv.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <video class="work-video" data-src="VIDEO/html/center_electiv.mp4" muted loop playsinline preload="none"></video>
                     </div>
                     <div class="work-info">
                         <h4 class="work-title">Сайт для элективов</h4>
@@ -1522,39 +1525,39 @@
                     </div>
                 </div>
                 <div class="work-item text-animate" id="not-mat">
-                    <div class="work-img-container"><video class="work-video" src="VIDEO/py/NotMat.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+                    <div class="work-img-container"><video class="work-video" data-src="VIDEO/py/NotMat.mp4" muted loop playsinline preload="none"></video></div>
                     <div class="work-info"><span class="work-status done">Завершено</span><h4 class="work-title">not mat</h4><p class="work-desc">Консольная программа для учета нецензурной лексики с системой пользователей и статистикой.</p><a href="https://github.com/ESKoVV/Portfolio/tree/Portfolio/py/notmat" class="work-link">Папка проекта</a></div>
                 </div>
                 <div class="work-item text-animate" id="object-tracking-video">
-                    <div class="work-img-container"><video class="work-video" src="VIDEO/py/spickreaking.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+                    <div class="work-img-container"><video class="work-video" data-src="VIDEO/py/spickreaking.mp4" muted loop playsinline preload="none"></video></div>
                     <div class="work-info"><span class="work-status done">Завершено</span><h4 class="work-title">Отслеживание объекта по видео</h4><p class="work-desc">Отслеживание выбранного объекта по загруженному видео.</p><a href="https://github.com/ESKoVV/Portfolio/tree/Portfolio/py/%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%20%D0%B8%D0%B7%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BB" class="work-link">Папка проекта</a></div>
                 </div>
                 <div class="work-item text-animate" id="face-mask-tracking">
-                    <div class="work-img-container"><video class="work-video" src="VIDEO/py/filter_forest_animals.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+                    <div class="work-img-container"><video class="work-video" data-src="VIDEO/py/filter_forest_animals.mp4" muted loop playsinline preload="none"></video></div>
                     <div class="work-info"><span class="work-status done">Завершено</span><h4 class="work-title">Маска по клику на лицо</h4><p class="work-desc">Отслеживание лиц, наложение маски выбранному лицу по клику.</p><a href="https://github.com/ESKoVV/Portfolio/tree/Portfolio/py/%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D0%BD%D1%8F" class="work-link">Папка проекта</a></div>
                 </div>
                 <div class="work-item text-animate" id="tasker">
-                    <div class="work-img-container"><video class="work-video" src="VIDEO/py/tasker.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+                    <div class="work-img-container"><video class="work-video" data-src="VIDEO/py/tasker.mp4" muted loop playsinline preload="none"></video></div>
                     <div class="work-info"><span class="work-status in-progress">В процессе</span><h4 class="work-title">tasker</h4><p class="work-desc">Задачник с графиками, папками, повторяющимися и одиночными задачами.</p><a href="https://github.com/ESKoVV/Portfolio/tree/Portfolio/py/tasker" class="work-link">Папка проекта</a></div>
                 </div>
                 <div class="work-item text-animate" id="vika-project">
-                    <div class="work-img-container"><video class="work-video" src="VIDEO/py/CSGO Round Predictor.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+                    <div class="work-img-container"><video class="work-video" data-src="VIDEO/py/CSGO Round Predictor.mp4" muted loop playsinline preload="none"></video></div>
                     <div class="work-info"><span class="work-status done">Завершено</span><h4 class="work-title">vika project</h4><p class="work-desc">ML-проект, который на основе вводных данных предсказывает победу T или CT в CSGO.</p><span class="work-note">Исходный код локальный</span></div>
                 </div>
                 <div class="work-item text-animate" id="startup-predictor">
-                    <div class="work-img-container"><video class="work-video" src="VIDEO/py/StartupSucessPredictor.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+                    <div class="work-img-container"><video class="work-video" data-src="VIDEO/py/StartupSucessPredictor.mp4" muted loop playsinline preload="none"></video></div>
                     <div class="work-info"><span class="work-status done">Завершено</span><h4 class="work-title">Startup Succes Predictor</h4><p class="work-desc">ML-проект для оценки успешности бизнес-идеи по набору критериев.</p><a href="https://github.com/ESKoVV/Portfolio/tree/Portfolio/py/%D1%83%D0%B4%D0%B0%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0" class="work-link">Папка проекта</a></div>
                 </div>
                 <div class="work-item text-animate" id="stone-paper-scissors">
-                    <div class="work-img-container"><video class="work-video" src="VIDEO/py/stoneScizorsPaper.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+                    <div class="work-img-container"><video class="work-video" data-src="VIDEO/py/stoneScizorsPaper.mp4" muted loop playsinline preload="none"></video></div>
                     <div class="work-info"><span class="work-status done">Завершено</span><h4 class="work-title">stoneScizorsPaper</h4><p class="work-desc">Многоуровневая консольная игра «камень-ножницы-бумага» против рандомайзера.</p><a href="https://github.com/ESKoVV/Portfolio/tree/Portfolio/py/stoneScizorsPaper" class="work-link">Папка проекта</a></div>
                 </div>
                 <div class="work-item text-animate" id="breakfast-bot">
-                    <div class="work-img-container"><video class="work-video" src="VIDEO/py/breakFastBot.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+                    <div class="work-img-container"><video class="work-video" data-src="VIDEO/py/breakFastBot.mp4" muted loop playsinline preload="none"></video></div>
                     <div class="work-info"><span class="work-status abandoned">Заброшено</span><h4 class="work-title">breakfast_bot</h4><p class="work-desc">Бот для доставки завтраков в общежитии (проект остановлен на этапе оплаты).</p><a href="https://github.com/ESKoVV/Portfolio/tree/Portfolio/py/breakfast_bot" class="work-link">Папка проекта</a></div>
                 </div>
                 <div class="work-item text-animate" id="military-distribution">
-                    <div class="work-img-container"><video class="work-video" src="VIDEO/py/taskmilitary.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+                    <div class="work-img-container"><video class="work-video" data-src="VIDEO/py/taskmilitary.mp4" muted loop playsinline preload="none"></video></div>
                     <div class="work-info"><span class="work-status done">Завершено</span><h4 class="work-title">Распределение нарядов</h4><p class="work-desc">Автоматическое распределение нарядов, дежурств и ВПИ на месяцы вперёд.</p><a href="https://github.com/ESKoVV/Portfolio/tree/Portfolio/py/%D0%A0%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%B0%D1%80%D1%8F%D0%B4%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D0%B2%D0%BE%D0%B5%D0%BD%D0%BA%D1%83" class="work-link">Папка проекта</a></div>
                 </div>
                     </div>
@@ -1566,7 +1569,7 @@
                 <h4 class="projects-category text-animate" id="csharp-projects">C#</h4>
                     <div class="projects-row">
                 <div class="work-item text-animate" id="rais">
-                    <div class="work-img-container"><video class="work-video" src="VIDEO/unity/rais.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+                    <div class="work-img-container"><video class="work-video" data-src="VIDEO/unity/rais.mp4" muted loop playsinline preload="none"></video></div>
                     <div class="work-info"><span class="work-status done">Завершено</span><h4 class="work-title">rais</h4><p class="work-desc">Гоночки под крутую музыку с меню, паузой и счетчиком рекордов.</p><a href="https://github.com/ESKoVV/Portfolio/tree/Portfolio/unity/rais" class="work-link">Папка проекта</a></div>
                 </div>
                     </div>
@@ -1622,7 +1625,7 @@
         canvas.height = window.innerHeight;
 
         const particles = [];
-        const particleCount = Math.floor(window.innerWidth / 10);
+        const particleCount = Math.min(90, Math.floor(window.innerWidth / 10));
 
         // Particle constructor
         function Particle() {
@@ -1660,6 +1663,8 @@
         }
 
         // Animation loop
+        const staticBackdrop = matchMedia('(max-width: 820px), (prefers-reduced-motion: reduce)');
+        let backgroundFrame;
         function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -1667,12 +1672,13 @@
                 particles[i].update();
                 particles[i].draw();
 
-                for (let j = i; j < particles.length; j++) {
+                for (let j = i + 1; j < particles.length; j++) {
                     const dx = particles[i].x - particles[j].x;
                     const dy = particles[i].y - particles[j].y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    const squared = dx * dx + dy * dy;
 
-                    if (distance < 100) {
+                    if (squared < 10000) {
+                        const distance = Math.sqrt(squared);
                         ctx.strokeStyle = `rgba(108, 92, 231, ${1 - distance / 100})`;
                         ctx.lineWidth = 0.5;
                         ctx.beginPath();
@@ -1683,15 +1689,21 @@
                 }
             }
 
-            requestAnimationFrame(animate);
+            if (!staticBackdrop.matches) backgroundFrame = requestAnimationFrame(animate);
         }
 
-        animate();
+        function refreshBackdrop() {
+            cancelAnimationFrame(backgroundFrame);
+            animate();
+        }
+        staticBackdrop.addEventListener('change', refreshBackdrop);
+        refreshBackdrop();
 
         // Handle window resize
         window.addEventListener('resize', function() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
+            refreshBackdrop();
         });
 
         // Управление меню
@@ -1762,7 +1774,35 @@
         let resumeSeenOnce = false;
         let resumeInViewport = false;
 
+        const visiblePreviews = new Set();
+        function syncPreviews() {
+            const blocked = document.hidden || videoModal.classList.contains('active') ||
+                resumeModal.classList.contains('active');
+            for (const video of visiblePreviews) {
+                if (blocked) video.pause();
+                else if (video.paused) video.play().catch(() => {});
+            }
+        }
+        const previewObserver = new IntersectionObserver(entries => {
+            for (const {target, isIntersecting, intersectionRatio} of entries) {
+                if (isIntersecting && intersectionRatio >= 0.15) {
+                    if (!target.hasAttribute('src')) {
+                        target.closest('.work-img-container').classList.add('video-loading');
+                        target.src = target.dataset.src;
+                    }
+                    visiblePreviews.add(target);
+                }
+                else {
+                    visiblePreviews.delete(target);
+                    target.pause();
+                }
+            }
+            syncPreviews();
+        }, { threshold: 0.15 });
+        document.addEventListener('visibilitychange', syncPreviews);
+
         document.querySelectorAll('.work-video').forEach(video => {
+            previewObserver.observe(video);
             const container = video.closest('.work-img-container');
 
             if (container) {
@@ -1770,7 +1810,7 @@
                 loadingOverlay.className = 'video-loading-overlay';
                 loadingOverlay.innerHTML = '<div class="video-loading-spinner"></div><span>Загрузка видео</span>';
                 container.appendChild(loadingOverlay);
-                container.classList.add('video-loading');
+
 
                 const hideLoader = () => {
                     container.classList.remove('video-loading');
@@ -1785,11 +1825,10 @@
             }
 
             video.addEventListener('click', () => {
-                video.currentTime = 0;
-                video.play();
 
-                videoModalPlayer.src = video.currentSrc || video.src;
+                videoModalPlayer.src = video.currentSrc || video.src || video.dataset.src;
                 videoModal.classList.add('active');
+                syncPreviews();
                 videoModalPlayer.currentTime = 0;
                 videoModalPlayer.play();
             });
@@ -1797,6 +1836,7 @@
 
         const closeVideoModal = () => {
             videoModal.classList.remove('active');
+            syncPreviews();
             videoModalPlayer.pause();
             videoModalPlayer.removeAttribute('src');
             videoModalPlayer.load();
@@ -1812,11 +1852,13 @@
         const openResumeModal = () => {
             resumeModalFrame.src = 'resume.html';
             resumeModal.classList.add('active');
+            syncPreviews();
             document.body.style.overflow = 'hidden';
         };
 
         const closeResumeModal = () => {
             resumeModal.classList.remove('active');
+            syncPreviews();
             resumeModalFrame.removeAttribute('src');
             document.body.style.overflow = '';
         };
@@ -1917,18 +1959,14 @@
         });
 
         // Анимация текста при прокрутке
-        const animateOnScroll = () => {
-            const elements = document.querySelectorAll('.text-animate');
-
-            elements.forEach(element => {
-                const elementPosition = element.getBoundingClientRect().top;
-                const screenPosition = window.innerHeight / 1.2;
-
-                if (elementPosition < screenPosition) {
-                    element.classList.add('animate');
-                }
-            });
-        };
+        const revealObserver = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add('animate');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+        document.querySelectorAll('.text-animate').forEach(el => revealObserver.observe(el));
 
         const portrait = document.querySelector('.profile-img');
         const storeRow = document.querySelector('.about-stores');
@@ -1944,12 +1982,14 @@
             const face = portrait.getBoundingClientRect();
             const t = progress;
             const u = 1 - t;
+            const bounds = storeSlots.map(slot => slot.getBoundingClientRect());
+            const viewportWidth = document.documentElement.clientWidth;
             storeSlots.forEach((slot, index) => {
-                const end = slot.getBoundingClientRect();
+                const end = bounds[index];
                 const dx = face.left + face.width / 2 - (end.left + end.width / 2);
                 const dy = face.top + face.height / 2 - (end.top + end.height / 2);
                 const side = index ? 1 : -1;
-                const margin = index ? document.documentElement.clientWidth - end.right : end.left;
+                const margin = index ? viewportWidth - end.right : end.left;
                 const approach = Math.min(110, Math.max(0, margin - 4));
                 // The last control point sits outside the slot at its final height.
                 const x = dx * u * u * (u + 0.9 * t) + side * approach * 3 * t * t * u;
@@ -1999,15 +2039,11 @@
         window.addEventListener('scroll', followStoreScroll, { passive: true });
         drawStoreOrbit();
 
-        // Запускаем при загрузке и при прокрутке
-        window.addEventListener('load', () => {
-            animateOnScroll();
-            updateResumeFloating();
-        });
-        window.addEventListener('scroll', () => {
-            animateOnScroll();
-            updateResumeFloating();
-        });
+        window.addEventListener('load', updateResumeFloating);
+        window.addEventListener('resize', updateResumeFloating);
+        new IntersectionObserver(([entry]) => {
+            setFloatingState(entry.boundingClientRect.bottom < 0);
+        }, { rootMargin: '0px 0px 100000px 0px' }).observe(resumeBlock);
     </script>
 </body>
 </html>
