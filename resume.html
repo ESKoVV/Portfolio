@@ -150,6 +150,7 @@
 
     /* Project cards */
     .project{
+      overflow-wrap:anywhere;
       padding:14px;
       border-radius:14px;
       background: linear-gradient(180deg, rgba(23,26,32,.95), rgba(23,26,32,.72));
@@ -215,6 +216,13 @@
       .name h1{font-size:22px}
       .container{padding:14px}
     }
+    .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .jump a{background:#16222b;color:#9be6d8;border:1px solid #314550;border-radius:12px;padding:8px 12px;font-size:13px}
+    .jump a:hover,.jump a:focus-visible{background:#27404b}
+    .topic{font-size:17px;margin:24px 0 8px;color:#9be6d8}
+    h2[id]{scroll-margin-top:16px}
+    .grid>div,.top>div{min-width:0;overflow-wrap:anywhere}
+    @media(max-width:520px){.section-title{flex-wrap:wrap}.project{padding:12px}section{padding:12px}}
   </style>
 </head>
 
@@ -262,6 +270,7 @@
       </div>
     </header>
 
+    <nav class="jump" aria-label="Разделы резюме"><a href="#experience">Опыт работы</a><a href="#infra">Инфраструктура и автоматизация</a><a href="#services">Веб-сервисы</a><a href="#games">Игры и медиасервисы</a><a href="#data">Данные и 3D</a><a href="#skills">Стек</a></nav>
     <div class="grid">
 
       <!-- LEFT -->
@@ -273,18 +282,12 @@
             <div class="hint">Разработка, выпуск и сопровождение</div>
           </div>
 
+          <h2 class="topic" id="infra">Инфраструктура и автоматизация</h2>
           <div class="project">
             <div class="project-head"><h3>MOZG — Telegram-бот для разработки</h3><div class="meta">2026 · Python</div></div>
             <ul>
               <li>Связал Telegram с Codex и Claude Code. Бот объединяет сообщения и вложения в одну задачу и продолжает отдельную сессию для каждой темы.</li>
               <li>Устранил перезапись голосовых сообщений при пакетной отправке, добавив уникальные идентификаторы файлов.</li>
-            </ul>
-          </div>
-          <div class="project">
-            <div class="project-head"><h3>Игры для Android и браузера</h3><div class="meta">2026 · RuStore</div></div>
-            <ul>
-              <li>Участвовал в разработке игр LPT. В RuStore команда выпустила <a href="https://www.rustore.ru/catalog/app/ru.lptgroup.microwar">«Микровойну»</a> и <a href="https://www.rustore.ru/catalog/app/ru.koksic.corporationsimulator">«Симулятор корпорации»</a>.</li>
-              <li>Для <a href="https://game.lpt-group.ru/factory/">Prompt Factory</a> подготовил уроки по управлению роботом с помощью текстовых инструкций. Подключил API заданий и проверил загрузку в Android-версии.</li>
             </ul>
           </div>
           <div class="project">
@@ -296,14 +299,17 @@
               <span class="chip accent">Next.js / React</span><span class="chip">API</span><span class="chip">PostgreSQL</span><span class="chip">Production</span>
             </div>
             <ul>
-              <li>Двуязычный сайт услуг с каталогом, брифом, калькулятором стоимости и учётом заявок.</li>
+              <li>Двуязычный сайт с каталогом услуг и калькулятором. Через API заявки из брифа поступают в административную панель.</li>
               <li>Участвовал в разработке и сопровождении платформы: интеграции, сборка, проверка релизов, публикация и диагностика.</li>
             </ul>
           </div>
-
+          <div class="project">
+            <div class="project-head"><h3>LPT Leads</h3><div class="meta">Python · Node.js · PostgreSQL · SQLite</div></div>
+            <ul><li>Участвовал в разработке уведомлений о заявках. После отправки брифа команда получает сообщение в Telegram со ссылкой на заявку. Подтверждение доставки хранится в SQLite, поэтому повторная отправка того же события не создаёт дубликат.</li></ul>
+          </div>
           <div class="project">
             <div class="project-head">
-              <h3>ВПНЧик — сервис удалённого доступа</h3>
+              <h3>LPT VPN — клиент для Android</h3>
               <div class="meta">2026 — работает онлайн</div>
             </div>
             <ul>
@@ -311,19 +317,58 @@
               <li>Работа с Linux, сетями, конфигурациями и безопасными процедурами изменения и отката; <a href="https://vpn.lpt-group.ru/" target="_blank" rel="noopener">публичная страница</a>.</li>
             </ul>
           </div>
-
+          <div class="project">
+            <div class="project-head"><h3>LPT VPN Server</h3><div class="meta">Linux · Python · Telegram</div></div>
+            <ul><li>Участвовал в разработке серверной части VPN и Telegram-бота. Работал над выдачей подписок и синхронизацией пользователей между узлами. Проверял автоматический выбор доступного соединения.</li></ul>
+          </div>
           <div class="project">
             <div class="project-head">
-              <h3>LPT Waves и LPT Games</h3>
-              <div class="meta">2026 — опубликованы</div>
+              <h3>LPT Hosting — Telegram-бот для заказа VPS</h3>
+              <div class="meta">02.2026 — настоящее время</div>
             </div>
             <ul>
-              <li>Участвовал в разработке двух сервисов LPT.</li>
-              <li><a href="https://music.lpt-group.ru/" target="_blank" rel="noopener">Waves</a>: музыкальный веб-плеер с поиском, подборками, Python API и SQLite FTS5.</li>
-              <li>В <a href="https://game.lpt-group.ru/">LPT Games</a> работал над каталогом из восьми игр, включая стратегию <a href="https://game.lpt-group.ru/last-bastion/">«Последний бастион»</a>.</li>
+              <li>Участвовал в разработке сервиса хостинга. Мои задачи — публикация, конфигурация доменов, TLS, мониторинг и резервные копии.</li>
+              <li>Интегрировал профиль клиента с панелью управления. В боте доступны тарифы, заказ сервера, баланс и установка SSH-ключа.</li>
             </ul>
           </div>
-
+          <div class="project">
+            <div class="project-head"><h3>LPT VPS Admin</h3><div class="meta">Панель управления · Linux · виртуализация</div></div>
+            <ul><li>Участвовал в разработке панели управления виртуальными серверами. Исправлял конфликты при создании виртуальных машин и проверял изоляцию клиентов. Добавил проверку открытого SSH-ключа перед установкой.</li></ul>
+          </div>
+          <h2 class="topic" id="services">Веб-сервисы</h2>
+          <div class="project">
+            <div class="project-head"><h3>WePlan (WePlanHub)</h3><div class="meta">События и общение</div></div>
+            <ul><li>В команде LPT участвовал в разработке <a href="https://weplanhub.lpt-group.ru/">WePlanHub</a> на базе BIOM. Работал с лентой мероприятий, подписками и сообщениями.</li></ul>
+          </div>
+          <div class="project">
+            <div class="project-head">
+              <h3>BIOM — социальная сеть мероприятий по городу</h3>
+              <div class="meta">12.2025 — настоящее время</div>
+            </div>
+            <div class="chips" style="margin-top:8px">
+              <span class="chip accent">Vue</span>
+              <span class="chip">Фильтры / лента</span>
+              <span class="chip">Профили</span>
+              <span class="chip">Друзья</span>
+              <span class="chip">Чат</span>
+              <span class="chip blue">Рекомендации (в разработке)</span>
+            </div>
+            <ul>
+              <li>Планировал разработку, разбивал задачи на этапы и реализовывал ключевые модули.</li>
+              <li>Уже работает: регистрация, профили, друзья, публикация/редактирование мероприятий (по доступу), сообщения, просмотр профилей, настройки.</li>
+              <li>Реализовал фильтры ленты и подготовил данные для рекомендаций.</li>
+            </ul>
+          </div>
+          <div class="project">
+            <div class="project-head">
+              <h3>ESK Reader / LPT Reader — платформа ESK Books</h3>
+              <div class="meta">02.2026 — настоящее время</div>
+            </div>
+            <ul>
+              <li>Участвовал в разработке <a href="https://reader.lpt-group.ru/" target="_blank" rel="noopener">LPT Reader</a>. На площадке доступны регистрация, каталог, публикация глав, читалка, библиотека и отзывы.</li>
+              <li>Платежи и модерация остаются в разработке; торговля книгами пока не запущена.</li>
+            </ul>
+          </div>
           <div class="project">
             <div class="project-head">
               <h3>BAD Store — full-stack интернет-магазин</h3>
@@ -342,7 +387,6 @@
               <li>Создал админ-панель для управления товарами, категориями и статусами заказов.</li>
             </ul>
           </div>
-
           <div class="project">
             <div class="project-head">
               <h3>Kagrisol — корпоративная AgriTech-платформа</h3>
@@ -361,45 +405,10 @@
               <li>Подготовил production-сборку и сценарий обновления проекта.</li>
             </ul>
           </div>
-
           <div class="project">
-            <div class="project-head">
-              <h3>Image to 3D — AI-сервис генерации GLB</h3>
-              <div class="meta">2026</div>
-            </div>
-            <div class="chips" style="margin-top:8px">
-              <span class="chip accent">React</span>
-              <span class="chip accent">FastAPI</span>
-              <span class="chip">Python</span>
-              <span class="chip blue">AI / 3D</span>
-            </div>
-            <ul>
-              <li>Разработал интерфейс загрузки изображения, выбора режима генерации и контроля прогресса.</li>
-              <li>Интегрировал frontend с FastAPI и интерактивным просмотром созданной GLB-модели в браузере.</li>
-            </ul>
+            <div class="project-head"><h3>Smart Mining Safety Monitor</h3><div class="meta">Командный проект LPT</div></div>
+            <ul><li>Участвовал в разработке системы мониторинга безопасности персонала на горнодобывающих объектах.</li></ul>
           </div>
-
-          <div class="project">
-            <div class="project-head">
-              <h3>BIOM — социальная сеть мероприятий по городу</h3>
-              <div class="meta">12.2025 — настоящее время</div>
-            </div>
-            <div class="chips" style="margin-top:8px">
-              <span class="chip accent">Vue</span>
-              <span class="chip">Фильтры / лента</span>
-              <span class="chip">Профили</span>
-              <span class="chip">Друзья</span>
-              <span class="chip">Чат</span>
-              <span class="chip blue">Рекомендации (в разработке)</span>
-            </div>
-            <ul>
-              <li>Веду проект: постановка задач, декомпозиция и реализация ключевых модулей.</li>
-              <li>Уже работает: регистрация, профили, друзья, публикация/редактирование мероприятий (по доступу), сообщения, просмотр профилей, настройки.</li>
-              <li>Сильная часть продукта — система фильтров и подготовка персонализированных рекомендаций на базе ML/нейросети.</li>
-              <li>План: выпуск полноценного мобильного приложения в ближайшие ~2 месяца (актуально на начало марта).</li>
-            </ul>
-          </div>
-
           <div class="project">
             <div class="project-head">
               <h3>Виджеты для AmoCRM</h3>
@@ -416,34 +425,67 @@
               <li>Выполнял микрозадачи в рамках крупного CRM-проекта: аккуратная интеграция в существующую архитектуру.</li>
             </ul>
           </div>
-
+          <h2 class="topic" id="games">Игры и медиасервисы</h2>
           <div class="project">
             <div class="project-head">
-              <h3>ESK Books — платформа авторов и читателей</h3>
-              <div class="meta">02.2026 — настоящее время</div>
+              <h3>LPT Waves и LPT Games</h3>
+              <div class="meta">2026 — опубликованы</div>
             </div>
             <ul>
-              <li>Участвовал в разработке <a href="https://reader.lpt-group.ru/" target="_blank" rel="noopener">LPT Reader</a>. На площадке доступны регистрация, каталог, публикация глав, читалка, библиотека и отзывы.</li>
-              <li>Платежи и модерация остаются в разработке; торговля книгами пока не запущена.</li>
+              <li>Участвовал в разработке двух сервисов LPT.</li>
+              <li><a href="https://music.lpt-group.ru/" target="_blank" rel="noopener">Waves</a>: музыкальный веб-плеер с поиском, подборками, Python API и SQLite FTS5.</li>
+              <li>В <a href="https://game.lpt-group.ru/">LPT Games</a> работал над каталогом из восьми игр, включая стратегию <a href="https://game.lpt-group.ru/last-bastion/">«Последний бастион»</a>.</li>
             </ul>
           </div>
-
+          <div class="project">
+            <div class="project-head"><h3>LPT Game Platform</h3><div class="meta">Внутренний инструмент · Godot 4 · Android</div></div>
+            <ul><li>Участвовал в разработке инструментов для создания Android-игр из шаблонов. Настроил генерацию проекта, проверку и сборку. На двух демонстрационных играх проверил повторное использование сохранений и локализации.</li></ul>
+          </div>
+          <div class="project">
+            <div class="project-head"><h3>Игры для Android и браузера</h3><div class="meta">2026 · RuStore</div></div>
+            <ul>
+              <li>Участвовал в разработке игр LPT. В RuStore команда выпустила <a href="https://www.rustore.ru/catalog/app/ru.lptgroup.microwar">«Микровойну»</a> и <a href="https://www.rustore.ru/catalog/app/ru.koksic.corporationsimulator">«Симулятор корпорации»</a>.</li>
+              <li>Для <a href="https://game.lpt-group.ru/factory/">Prompt Factory</a> подготовил уроки по управлению роботом с помощью текстовых инструкций. Подключил API заданий и проверил загрузку в Android-версии.</li>
+            </ul>
+          </div>
+          <div class="project">
+            <div class="project-head"><h3>Браузерные игры LPT</h3><div class="meta">Командная разработка</div></div>
+            <ul><li>Участвовал в разработке игр <a href="https://game.lpt-group.ru/pogranichye/">«Пограничье»</a> и <a href="https://game.lpt-group.ru/last-bastion/">«Последний бастион»</a>. Проверял выполнение приказов и сохранение прогресса в стратегии, управление на мобильных экранах.</li><li>В <a href="https://game.lpt-group.ru/zombies">Lost on the Dead Planet</a> работал над общим миром и проверял взаимодействие двух игроков. Участвовал в разработке <a href="https://game.lpt-group.ru/wave-arena">Wave Arena</a> — кооперативного шутера с игровыми комнатами.</li></ul>
+          </div>
+          <h2 class="topic" id="data">Данные и 3D</h2>
+          <div class="project">
+            <div class="project-head"><h3>Нейромусор</h3><div class="meta">Эксперимент · компьютерное зрение</div></div>
+            <ul><li>Работал над поиском контейнеров на фотографиях и оценкой их заполненности. На тестовой выборке Open Images поднял mAP@50 детектора с 0,276 до 0,850. Заполненность проверял отдельно, в том числе на кадрах с мелкими и частично скрытыми баками.</li></ul>
+          </div>
+          <div class="project">
+            <div class="project-head"><h3>Региональная аналитика</h3><div class="meta">Прототип · анализ текстов</div></div>
+            <ul><li>Разработал обработку публичных сообщений о событиях в регионах. Система приводит данные к единому формату, объединяет близкие по смыслу сообщения и ранжирует темы. Аналитик может проверить, почему тема попала в подборку.</li></ul>
+          </div>
+          <div class="project">
+            <div class="project-head"><h3>AI Interior Designer</h3><div class="meta">Прототип · Vue 3 · Three.js</div></div>
+            <ul><li>Разработал редактор планировок. Пользователь загружает чертёж, задаёт масштаб, корректирует найденные стены и расставляет мебель. План можно проверить в 3D.</li></ul>
+          </div>
           <div class="project">
             <div class="project-head">
-              <h3>LPT — хостинг сайтов и VPS</h3>
-              <div class="meta">02.2026 — настоящее время</div>
+              <h3>Image to 3D — AI-сервис генерации GLB</h3>
+              <div class="meta">2026</div>
+            </div>
+            <div class="chips" style="margin-top:8px">
+              <span class="chip accent">React</span>
+              <span class="chip accent">FastAPI</span>
+              <span class="chip">Python</span>
+              <span class="chip blue">AI / 3D</span>
             </div>
             <ul>
-              <li>Участвовал в разработке сервиса хостинга. Мои задачи — публикация, конфигурация доменов, TLS, мониторинг и резервные копии.</li>
-              <li>Развиваются Telegram-бот и административные инструменты для заказов и сопровождения.</li>
+              <li>Разработал интерфейс загрузки изображения, выбора режима генерации и контроля прогресса.</li>
+              <li>Интегрировал frontend с FastAPI и интерактивным просмотром созданной GLB-модели в браузере.</li>
             </ul>
           </div>
-
         </section>
 
         <section style="margin-top:18px">
           <div class="section-title">
-            <h2>Опыт</h2>
+            <h2 id="experience">Опыт</h2>
             <div class="hint">Full-stack • инфраструктура • лидерство</div>
           </div>
 
@@ -518,7 +560,7 @@
 
         <section class="block">
           <div class="section-title">
-            <h2>Стек</h2>
+            <h2 id="skills">Стек</h2>
             <div class="hint">web + backend + инфраструктура</div>
           </div>
 
