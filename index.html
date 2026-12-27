@@ -863,8 +863,11 @@
                 height: 180px;
             }
 
+            .resume-block { margin-top: 20px; padding-top: 0; }
+
             .works {
-                padding: 2rem 0;
+                margin: 20px -20px;
+                padding: 16px 0 0;
             }
 
             .work-info {
@@ -900,18 +903,16 @@
             }
 
             /* Мобильная версия: отдельные списки работ по категориям */
-            .works .container {
-                padding: 0;
-                max-width: 100%;
+            .works-list {
+                gap: 16px;
+                padding: 0 10px 12px;
             }
 
-            .works-list {
-                gap: 28px;
-                padding: 0 20px 20px;
-            }
+            .projects-group { gap: 10px; }
 
             .projects-row {
                 display: flex;
+                align-items: flex-start;
                 flex-direction: row;
                 flex-wrap: nowrap;
                 overflow-x: auto;
@@ -938,36 +939,48 @@
             .work-item {
                 flex: 0 0 min(85vw, 380px);
                 min-width: min(85vw, 380px);
-                min-height: 420px;
+                min-height: 0;
                 scroll-snap-align: start;
                 margin-bottom: 0;
             }
 
             .work-img-container {
-                height: 200px;
+                flex: none;
+                padding: 0;
+                width: 100%;
+                aspect-ratio: 16 / 9;
+                height: auto;
             }
 
             .work-info {
                 display: flex;
                 flex-direction: column;
-                height: 100%;
+                height: auto;
+                padding: 14px;
+                width: 100%;
             }
 
-            .work-desc {
-                flex-grow: 1;
-                overflow: hidden;
-            }
+            .work-desc { line-height: 1.45; margin-bottom: 12px; }
+            .work-title { line-height: 1.25; margin-bottom: 8px; }
+            .work-status { margin-bottom: 8px; }
 
             .work-link {
                 margin-top: auto;
             }
 
             .works h3 {
-                padding: 0 20px;
+                margin: 0 0 20px;
+                line-height: 1.25;
+                font-size: 1.35rem;
             }
 
-            .projects-category {
-                margin-top: 1rem;
+            .works h3::after { bottom: -7px; height: 3px; }
+
+            .works .projects-category {
+                margin: 0;
+                padding: 8px 12px;
+                font-size: 1.1rem;
+                line-height: 1.3;
             }
 
             .resume-link.is-floating {
@@ -982,10 +995,6 @@
                 min-width: 100%;
             }
 
-            .work-img-container {
-                height: 180px;
-            }
-
             .work-title {
                 font-size: 1.4rem;
                 text-align: center;
@@ -998,42 +1007,9 @@
             }
         }
 
-        /* На узких экранах сохраняем краткое описание проекта. */
-        @media (max-width: 395px) {
-            .work-desc {
-                display: -webkit-box;
-                -webkit-line-clamp: 4;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-                flex-grow: 0;
-            }
-
-            .work-item {
-                min-height: 430px;
-            }
-
-            .work-info {
-                padding: 1rem;
-            }
-
-            .work-title {
-                font-size: 1.5rem;
-                margin-bottom: 0.5rem;
-            }
-
-            .work-link {
-                padding: 0.7rem 1.5rem;
-                font-size: 0.9rem;
-            }
-
-            .work-img-container {
-                height: 220px !important;
-            }
-
-            .work-info {
-                align-items: center;
-                text-align: center;
-            }
+        @media (max-width: 480px) {
+            .work-info { align-items: center; text-align: center; }
+            .work-link { padding: 0.7rem 1rem; font-size: 0.95rem; }
         }
     </style>
 </head>
